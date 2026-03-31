@@ -12,6 +12,7 @@
             <div class="hero-overlay"><img src="assets/sthefany.jpeg" alt=""></div>
             <nav class="hero-nav">
                 <a href="#sobre-nos">Início</a>
+                <a href="#convidados">Convidados</a>
                 <a href="#localizacao">Como chegar</a>
                 <a href="#presentes">Presentes</a>
                 <a href="#sobre-nos">Sobre nós</a>
@@ -84,6 +85,27 @@
                 </div>
             </section>
 
+            <section class="section guests" id="convidados">
+                <div class="section-header">
+                    <span>Espaço dos convidados</span>
+                    <h2>Deixe sua mensagem de carinho</h2>
+                </div>
+                <div class="guest-grid">
+                    <form class="guest-form" id="guestForm">
+                        <label for="guestName">Nome</label>
+                        <input type="text" id="guestName" name="guestName" placeholder="Seu nome" required>
+
+                        <label for="guestMessage">Mensagem</label>
+                        <textarea id="guestMessage" name="guestMessage" rows="5" placeholder="Escreva uma mensagem carinhosa..." required></textarea>
+
+                        <button type="submit">Enviar mensagem</button>
+                    </form>
+                    <div class="guest-messages" id="guestMessages">
+                        <div class="message-note">As mensagens mais recentes vão aparecer aqui.</div>
+                    </div>
+                </div>
+            </section>
+
             <section class="section location" id="localizacao">
                 <div class="section-header">
                     <span>Como chegar</span>
@@ -123,11 +145,38 @@
 
         const suggestionBox = document.getElementById('giftSuggestion');
         const giftButton = document.getElementById('giftButton');
+        const guestForm = document.getElementById('guestForm');
+        const guestMessages = document.getElementById('guestMessages');
 
         giftButton.addEventListener('click', () => {
             const randomIndex = Math.floor(Math.random() * gifts.length);
             suggestionBox.textContent = gifts[randomIndex];
             suggestionBox.classList.add('active');
+        });
+
+        guestForm.addEventListener('submit', event => {
+            event.preventDefault();
+
+            const nameInput = document.getElementById('guestName');
+            const messageInput = document.getElementById('guestMessage');
+            const name = nameInput.value.trim();
+            const message = messageInput.value.trim();
+
+            if (!name || !message) {
+                return;
+            }
+
+            const messageCard = document.createElement('article');
+            messageCard.className = 'message-card';
+            messageCard.innerHTML = `
+                <h4>${name}</h4>
+                <p>${message}</p>
+            `;
+
+            guestMessages.prepend(messageCard);
+            nameInput.value = '';
+            messageInput.value = '';
+            nameInput.focus();
         });
     </script>
 </body>
