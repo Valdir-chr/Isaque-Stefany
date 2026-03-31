@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isaque &amp; Sthefany | Casamento</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div class="hero-overlay"><img src="assets/sthefany.jpeg" alt=""></div>
+            <nav class="hero-nav">
+                <a href="#sobre-nos">Início</a>
+                <a href="#localizacao">Como chegar</a>
+                <a href="#presentes">Presentes</a>
+                <a href="#sobre-nos">Sobre nós</a>
+            </nav>
+            <div class="hero-content">
+                <div class="hero-badge">I &amp; S</div>
+                <p class="hero-eyebrow">Estão convidados para celebrar o nosso amor</p>
+                <h1>Isaque &amp; Sthefany</h1>
+                <p class="hero-copy">Quando o carinho fala mais alto, a data é só um detalhe. Nosso coração já escolheu se unir para sempre.</p>
+                <div class="hero-details">
+                    <div>
+                        <strong>Data</strong>
+                        <p>Em breve, a cerimônia será celebrada.</p>
+                    </div>
+                    <div>
+                        <strong>Local</strong>
+                        <p>Igreja Matriz de São Manuel, Marco-CE</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="photo-section">
+            <div class="hero-photo-card">
+                <div class="photo-placeholder">
+                    <img src="assets/isaque.jpeg" alt="Isaque e Sthefany">
+                </div>
+                <p class="photo-note">Espaço reservado para a imagem de Isaque e Sthefany. Aqui ficará a foto que eterniza esse amor.</p>
+            </div>
+        </section>
+
+        <main>
+            <section class="section intro">
+                <div class="section-content">
+                    <h2>O amor que nos trouxe até aqui</h2>
+                    <p>Desde o primeiro encontro, nossas vidas se entrelaçaram com carinho, respeito e muita alegria. Cada momento juntos se tornou parte de uma história linda que continua a crescer.</p>
+                </div>
+            </section>
+
+            <section class="section story" id="sobre-nos">
+                <div class="section-header">
+                    <span>História do casal</span>
+                    <h2>Como Isaque encontrou Sthefany</h2>
+                </div>
+                <div class="story-cards">
+                    <article>
+                        <h3>Primeiro encontro</h3>
+                        <p>Em uma tarde de música e risadas, o olhar se encontrou e a conversa não tinha fim. Foi ali que nasceu a primeira faísca.</p>
+                    </article>
+                    <article>
+                        <h3>Momentos especiais</h3>
+                        <p>Viagens, jantares surpresa e apoio incondicional mostraram que o amor é feito de pequenas escolhas todos os dias.</p>
+                    </article>
+                    <article>
+                        <h3>O pedido</h3>
+                        <p>Um gesto simples, porém cheio de significado: rodeados pela família, veio o convite para construirmos um futuro juntos.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section gifts" id="presentes">
+                <div class="section-header">
+                    <span>Sugestões de presentes</span>
+                    <h2>Presentes que fazem o amor brilhar</h2>
+                </div>
+                <div class="gift-panel">
+                    <p>Toque no botão para ver uma sugestão de presente especial.</p>
+                    <div class="gift-box" id="giftSuggestion">Clique abaixo</div>
+                    <button id="giftButton" type="button">Mostrar sugestão</button>
+                </div>
+            </section>
+
+            <section class="section location" id="localizacao">
+                <div class="section-header">
+                    <span>Como chegar</span>
+                    <h2>Local do casamento</h2>
+                </div>
+                <div class="location-grid">
+                    <div class="location-text">
+                        <h3>Igreja Matriz de São Manuel</h3>
+                        <p>Marco, Ceará</p>
+                        <p>Em breve, anunciaremos o dia exato. Prepare-se para celebrar o amor junto conosco.</p>
+                    </div>
+                    <div class="map-frame">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3456.1234567890123!2d-46.633308!3d-23.550520!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59caeb7d5d49%3A0x123456789abcdef!2sIgreja%20São%20Jos%C3%A9!5e0!3m2!1spt-BR!2sbr!4v0000000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Isaque &amp; Sthefany - Um novo capítulo começa aqui.</p>
+        </footer>
+    </div>
+
+    <script>
+        const gifts = [
+            'Uma cesta de café da manhã romântica',
+            'Uma noite em hotel com spa',
+            'Kit com velas aromáticas e óleo de banho',
+            'Jantar especial preparado em casa',
+            'Vale-presente para viagem',
+            'Conjunto de taças personalizadas',
+            'Álbum de fotos com memórias',
+            'Plantinha para o novo lar',
+            'Cartão com mensagem de amor',
+            'Experiência gastronômica a dois'
+        ];
+
+        const suggestionBox = document.getElementById('giftSuggestion');
+        const giftButton = document.getElementById('giftButton');
+
+        giftButton.addEventListener('click', () => {
+            const randomIndex = Math.floor(Math.random() * gifts.length);
+            suggestionBox.textContent = gifts[randomIndex];
+            suggestionBox.classList.add('active');
+        });
+    </script>
+</body>
+</html>
